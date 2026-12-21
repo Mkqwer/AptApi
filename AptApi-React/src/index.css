@@ -1,0 +1,9 @@
+/* 기본 설정 : 여백 초기화, 글꼴 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  color: #222;
+  background: #fff;
+}
+a { color: #2f6fd6; }

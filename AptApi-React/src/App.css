@@ -1,0 +1,243 @@
+/* 전국 요약 카드 */
+.summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.summary-card { flex: 1; min-width: 160px; padding: 16px; border: 1px solid #ddd; border-radius: 8px; }
+.summary-card span { display: block; color: #666; font-size: 14px; }
+.summary-card strong { font-size: 22px; }
+
+/* 정렬 버튼 */
+.sort-buttons { margin-bottom: 12px; }
+.sort-buttons button { margin-right: 6px; padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
+.sort-buttons button.active { background: #333; color: #fff; border-color: #333; }
+
+/* 시도별 표 */
+.region-table { width: 100%; border-collapse: collapse; }
+.region-table th, .region-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+.region-table td:first-child { width: 40px; }
+
+/* 표 안의 막대 : 숫자 뒤에 길이로 크기 비교 */
+.bar-cell { position: relative; min-width: 120px; }
+.bar { position: absolute; top: 0; left: 0; height: 100%; border-radius: 3px; opacity: 0.25; }
+.bar.complex { background: #2f6fd6; }
+.bar.households { background: #e07b24; }
+.bar-cell span { position: relative; }
+
+.data-note { margin-top: 16px; color: #888; font-size: 13px; }
+
+/* 시군구 화면 제목 + 시도 드롭다운 */
+.region-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.region-title h2 { margin: 0; }
+.region-title select { padding: 6px 8px; }
+.error { color: #c0392b; }
+
+/* 단지 목록 : 검색 조건 */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar select, .toolbar input { padding: 6px 8px; }
+.toolbar form { display: flex; gap: 6px; }
+.toolbar button { padding: 6px 12px; }
+
+/* 단지 카드 */
+.card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.apt-card { padding: 14px; border: 1px solid #ddd; border-radius: 8px; }
+.apt-card h3 { margin: 0 0 6px; font-size: 16px; }
+.apt-card p { margin: 2px 0; }
+.apt-region { color: #666; font-size: 14px; }
+.apt-households { font-weight: bold; color: #e07b24; }
+
+/* 페이지 버튼 */
+.regionspage { display: flex; gap: 4px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.regionspage button { min-width: 34px; padding: 6px 8px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
+.regionspage button:hover { background: #f0f0f0; }
+.regionspage button.active { background: #2f6fd6; color: #fff; border-color: #2f6fd6; font-weight: bold; }
+.regionspage button:disabled { opacity: 0.4; cursor: default; }
+
+/* 헤더 */
+.header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+          padding: 14px 24px; border-bottom: 1px solid #eee; }
+.header .logo { font-size: 20px; font-weight: bold; color: #222; text-decoration: none; }
+.header nav { display: flex; gap: 16px; }
+.header nav a { color: #555; text-decoration: none; padding: 4px 0; }
+.header nav a.active { color: #222; font-weight: bold; border-bottom: 2px solid #222; }
+.main { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+
+/* 카드를 링크로 감쌌을 때 글자색·밑줄 없애기 */
+a.apt-card { display: block; color: inherit; text-decoration: none; }
+a.apt-card:hover { border-color: #2f6fd6; }
+
+/* 단지 상세 */
+.detail-header { margin: 12px 0 20px; }
+.detail-header h2 { margin: 0 0 6px; }
+.detail-header p { margin: 2px 0; color: #555; }
+.detail-section { margin-bottom: 24px; }
+.detail-section h3 { margin: 0 0 8px; font-size: 17px; }
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table th, .info-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+.info-table th { width: 140px; color: #666; font-weight: normal; }
+.map-link { display: inline-block; margin-top: 6px; }
+.back-button { padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
+
+/* 단지 상세 : 로드뷰 + 지도 */
+.map-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
+.map-grid h4 { margin: 0 0 6px; font-size: 14px; color: #666; font-weight: normal; }
+.roadview-box, .map-box { width: 100%; height: 320px; border-radius: 8px; overflow: hidden; background: #f2f2f2; }
+.map-message { margin: 6px 0 0; color: #888; font-size: 13px; }
+@media (max-width: 640px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .roadview-box, .map-box { height: 260px; }
+}
+
+/* 단지명 검색 */
+.search-hero {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 16px; margin-bottom: 16px;
+  background: var(--card); border: 2px solid var(--primary); border-radius: 14px;
+}
+.search-hero .search-icon { font-size: 16px; opacity: 0.6; }
+.search-hero input { flex: 1; min-width: 0; height: 44px; border: none; outline: none; font-size: 15px; background: transparent; }
+.search-hero button {
+  height: 44px; padding: 0 22px; border: none; border-radius: 10px;
+  background: var(--primary); color: #fff; font-weight: 700; cursor: pointer;
+}
+.search-hero button:hover { background: #2559b0; }
+
+/* 시도 · 시군구 선택 (아실 방식) */
+.selector {
+  margin-bottom: 28px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.selector-steps {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 10px 12px; background: var(--primary-soft); border-bottom: 1px solid var(--line);
+}
+.selector-steps button {
+  display: flex; align-items: baseline; gap: 6px;
+  padding: 8px 14px; border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.selector-steps button small { color: var(--sub); font-size: 12px; font-weight: 500; }
+.selector-steps button.active { background: var(--card); border-color: var(--primary); color: var(--primary); }
+.selector-steps button:disabled { color: #9ca3af; cursor: default; }
+.selector-arrow { color: var(--sub); font-size: 18px; }
+.selector-steps .selector-reset {
+  margin-left: auto; padding: 6px 12px; font-size: 13px; font-weight: 600;
+  color: var(--primary); border: 1px solid #c9dbf6; background: var(--card);
+}
+
+.selector-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  border-top: 1px solid var(--line); margin-top: -1px;   /* 칸 사이 선 */
+}
+.selector-grid button {
+  height: 50px; padding: 0 8px;
+  background: var(--card); color: var(--text);
+  border: none; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-size: 15px; cursor: pointer;
+}
+.selector-grid button:hover { background: #f8fafd; color: var(--primary); }
+.selector-grid button.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.selector-empty { margin: 0; padding: 24px; text-align: center; color: var(--sub); }
+
+/* 제목 + 단지 보기 링크 */
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.section-head h2 { margin: 0; }
+.cta-link {
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-size: 14px; font-weight: 700;
+}
+.cta-link:hover { text-decoration: none; background: #2559b0; }
+.section-title { margin: 32px 0 12px; font-size: 18px; font-weight: 800; }
+
+/* 통계 카드 (R-ONE 방식) */
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.stat-card {
+  display: flex; flex-direction: column;
+  padding: 18px 20px; min-height: 150px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.stat-card p { margin: 0; }
+.stat-card .stat-title { margin-top: 8px; }
+.stat-card .stat-value { margin-top: auto; }
+.stat-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--sub); font-size: 13px; }
+.stat-date { padding: 2px 8px; border-radius: 999px; background: var(--bg); font-size: 12px; white-space: nowrap; }
+.stat-title { margin-top: 8px; font-size: 16px; font-weight: 700; }
+.stat-value { margin-top: auto; padding-top: 14px; text-align: right; white-space: nowrap; font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.stat-value small { margin-left: 3px; font-size: 15px; font-weight: 600; color: var(--sub); }
+.stat-sub { text-align: right; color: var(--sub); font-size: 13px; }
+
+/* 첫 번째 카드 : 파란 배경 강조 */
+.stat-card.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.stat-card.primary .stat-card-head,
+.stat-card.primary .stat-sub,
+.stat-card.primary .stat-value small { color: rgba(255, 255, 255, 0.85); }
+.stat-card.primary .stat-date { background: rgba(255, 255, 255, 0.18); }
+
+@media (max-width: 640px) {
+  .selector-grid { grid-template-columns: repeat(3, 1fr); }
+  .selector-grid button { height: 46px; font-size: 14px; }
+  .stat-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { min-height: 130px; padding: 14px; }
+  .stat-title { font-size: 14px; }
+  .stat-value { font-size: 22px; }
+  .stat-card-head { flex-wrap: nowrap; }
+  .stat-card-head span:first-child { white-space: nowrap; font-size: 12px; }
+  .stat-date { display: none; }
+}
+
+.toss-rank {
+  background: #fff; border-radius: 20px; padding: 20px 12px 12px;
+  box-shadow: 0 2px 12px rgba(0, 27, 55, 0.06);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 정렬 탭 : 회색 글자, 고른 것만 진한 칩 */
+.toss-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px 14px; }
+.toss-tabs button {
+  height: 36px; padding: 0 14px; border: none; border-radius: 10px; cursor: pointer;
+  background: transparent; color: #8b95a1; font-size: 15px; font-weight: 600;
+}
+.toss-tabs button:hover { background: #f2f4f6; }
+.toss-tabs button.active { background: #f2f4f6; color: #191f28; }
+
+/* 한 줄 = 5칸 grid */
+.toss-row {
+  display: grid; grid-template-columns: 44px 1.2fr 1.4fr 1fr 1fr;
+  align-items: center; gap: 8px; padding: 0 12px;
+}
+.toss-head { height: 36px; color: #8b95a1; font-size: 13px; }
+.toss-head span:nth-child(n+3) { text-align: right; }
+
+.toss-item {
+  min-height: 64px; border-radius: 14px;
+  color: inherit; text-decoration: none;
+  transition: background 0.12s;
+}
+a.toss-item:hover { background: #f9fafb; }
+a.toss-item:active { background: #f2f4f6; }
+
+/* 순위 : 작고 흐리게, 1~3위만 파랑 */
+.toss-rank-no { color: #8b95a1; font-size: 15px; font-weight: 600; text-align: center; }
+.toss-item:nth-child(-n+5) .toss-rank-no { color: #3182f6; }   /* 탭·머리글 다음 3줄 = 1~3위 */
+
+/* 지역 이름 */
+.toss-name { display: flex; flex-direction: column; min-width: 0; }
+.toss-name strong { color: #191f28; font-size: 16px; font-weight: 600; }
+.toss-sub { display: none; color: #8b95a1; font-size: 13px; margin-top: 2px; }
+
+/* 숫자 칸 : 기본은 흐리게, 정렬 기준만 진하게 */
+.toss-cell { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.toss-num { color: #8b95a1; font-size: 15px; }
+.toss-num small { margin-left: 2px; font-size: 13px; }
+.toss-cell.active .toss-num { color: #191f28; font-weight: 700; font-size: 16px; }
+.toss-cell.active .toss-num small { color: #6b7684; font-weight: 500; }
+
+/* 휴대폰 : 표 → 목록 (토스증권 관심 TOP 10 처럼) */
+@media (max-width: 640px) {
+  .toss-rank { padding: 16px 4px 8px; border-radius: 16px; }
+  .toss-head { display: none; }
+  .toss-row { grid-template-columns: 32px 1fr auto; padding: 0 10px; }
+  .toss-item { min-height: 68px; }
+  .toss-sub { display: block; }
+  .toss-cell { display: none; }
+  .toss-cell.active { display: flex; }
+  .toss-tabs button { height: 32px; padding: 0 10px; font-size: 14px; }
+}
