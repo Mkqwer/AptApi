@@ -15,7 +15,7 @@ import com.example.AptApi.service.CsvDataService;
 
 @RestController
 public class AptController {
-	
+
 	@Autowired
 	private CsvDataService csvDataService;
 
@@ -36,16 +36,16 @@ public class AptController {
 	@GetMapping("/api/apts/{kaptCode}")
 	public ResponseEntity<AptDetailDTO> detail(@PathVariable(name = "kaptCode") String kaptCode) {
 		// CSV에 없는 단지코드면 공공 API를 부르지 않고 바로 404
-				// (없는 코드로 API를 불러 호출 횟수를 낭비하지 않게)
-				ComplexDTO complex = csvDataService.findByCode(kaptCode);
-				if (complex == null) {
-					return ResponseEntity.notFound().build();
-				}
+		// (없는 코드로 API를 불러 호출 횟수를 낭비하지 않게)
+		ComplexDTO complex = csvDataService.findByCode(kaptCode);
+		if (complex == null) {
+			return ResponseEntity.notFound().build();
+		}
 
-				AptDetailDTO dto = aptApiService.getDetail(kaptCode);
-				// 세대수는 CSV 값으로 통일 (지역 통계·단지 목록과 같은 숫자가 나오도록)
-				dto.setHouseholds(complex.getHouseholds());
-				return ResponseEntity.ok(dto);
+		AptDetailDTO dto = aptApiService.getDetail(kaptCode);
+		// 세대수는 CSV 값으로 통일 (지역 통계·단지 목록과 같은 숫자가 나오도록)
+		dto.setHouseholds(complex.getHouseholds());
+		return ResponseEntity.ok(dto);
 	}
-	
+
 }

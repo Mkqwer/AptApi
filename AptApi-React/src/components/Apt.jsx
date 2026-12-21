@@ -6,19 +6,17 @@ import regions from "../data/regions";
 // apt : 서버에서 받은 ComplexDTO {kaptCode, kaptName, sido, sigungu, households}
 
 function Apt({ apt }) {
-    
     const region = regions.find((r) => r.name === apt.sido);
     const sidoLabel = region ? region.label : apt.sido;
 
     return (
-        <Link to = {`/apt/${apt.kaptCode}`} className="apt-card">
+        <Link to={`/apt/${apt.kaptCode}`} className="apt-card">
             <h3>{apt.kaptName}</h3>
-             {/* 세종은 시군구가 빈 문자열이라 시도만 표시 */}
-             <p className="apt-region">{sidoLabel} {apt.sigungu}</p>
-             <p className="apt-housegolds">{format(apt.households)}세대</p>
+            {/* 세종은 시군구가 빈 문자열이라 시도만 표시 */}
+            <p className="apt-region">{sidoLabel} {apt.sigungu}</p>
+            <p className="apt-households">{format(apt.households)}세대</p>
         </Link>
-    )
-
+    );
 }
 
 export default Apt;

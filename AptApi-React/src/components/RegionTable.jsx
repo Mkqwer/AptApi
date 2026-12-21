@@ -6,20 +6,6 @@ export function format(n) {
     return n.toLocaleString();
 }
 
-// (예전 시군구 화면용 요약 카드 - 지금 화면에서는 StatCards를 써서 안 쓰임. 지워도 됨)
-export function SummaryCards({ title, stats }) {
-    const totalComplex = stats.reduce((sum, s) => sum + s.complexCount, 0);
-    const totalHouseholds = stats.reduce((sum, s) => sum + s.households, 0);
-    const avg = totalComplex === 0 ? 0 : Math.round(totalHouseholds / totalComplex);
-    return (
-        <div className="summary">
-            <div className="summary-card"><span>{title} 아파트 단지</span><strong>{format(totalComplex)}개</strong></div>
-            <div className="summary-card"><span>{title} 아파트 세대</span><strong>{format(totalHouseholds)}세대</strong></div>
-            <div className="summary-card"><span>단지당 평균</span><strong>{format(avg)}세대</strong></div>
-        </div>
-    );
-}
-
 // 정렬 탭
 const TABS = [
     { key: "households", label: "세대수 많은 순" },

@@ -1,32 +1,5 @@
-/* 전국 요약 카드 */
-.summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-.summary-card { flex: 1; min-width: 160px; padding: 16px; border: 1px solid #ddd; border-radius: 8px; }
-.summary-card span { display: block; color: #666; font-size: 14px; }
-.summary-card strong { font-size: 22px; }
-
-/* 정렬 버튼 */
-.sort-buttons { margin-bottom: 12px; }
-.sort-buttons button { margin-right: 6px; padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
-.sort-buttons button.active { background: #333; color: #fff; border-color: #333; }
-
-/* 시도별 표 */
-.region-table { width: 100%; border-collapse: collapse; }
-.region-table th, .region-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
-.region-table td:first-child { width: 40px; }
-
-/* 표 안의 막대 : 숫자 뒤에 길이로 크기 비교 */
-.bar-cell { position: relative; min-width: 120px; }
-.bar { position: absolute; top: 0; left: 0; height: 100%; border-radius: 3px; opacity: 0.25; }
-.bar.complex { background: #2f6fd6; }
-.bar.households { background: #e07b24; }
-.bar-cell span { position: relative; }
-
+/* 안내 문구 · 오류 */
 .data-note { margin-top: 16px; color: #888; font-size: 13px; }
-
-/* 시군구 화면 제목 + 시도 드롭다운 */
-.region-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
-.region-title h2 { margin: 0; }
-.region-title select { padding: 6px 8px; }
 .error { color: #c0392b; }
 
 /* 단지 목록 : 검색 조건 */
@@ -74,16 +47,6 @@ a.apt-card:hover { border-color: #2f6fd6; }
 .info-table th { width: 140px; color: #666; font-weight: normal; }
 .map-link { display: inline-block; margin-top: 6px; }
 .back-button { padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
-
-/* 단지 상세 : 로드뷰 + 지도 */
-.map-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
-.map-grid h4 { margin: 0 0 6px; font-size: 14px; color: #666; font-weight: normal; }
-.roadview-box, .map-box { width: 100%; height: 320px; border-radius: 8px; overflow: hidden; background: #f2f2f2; }
-.map-message { margin: 6px 0 0; color: #888; font-size: 13px; }
-@media (max-width: 640px) {
-    .map-grid { grid-template-columns: 1fr; }
-    .roadview-box, .map-box { height: 260px; }
-}
 
 /* 단지명 검색 */
 .search-hero {
@@ -183,6 +146,7 @@ a.apt-card:hover { border-color: #2f6fd6; }
   .stat-date { display: none; }
 }
 
+/* 지역별 순위 (토스증권 방식) */
 .toss-rank {
   background: #fff; border-radius: 20px; padding: 20px 12px 12px;
   box-shadow: 0 2px 12px rgba(0, 27, 55, 0.06);
